@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>smm_miso | خدمات التواصل الاجتماعي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Tahoma', system-ui, sans-serif;
+        }
+
+        body {
+            background: #0b1a33;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+        }
+
+        #app {
+            width: 100%;
+            max-width: 1200px;
+            background: transparent;
+            border-radius: 0;
+            box-shadow: none;
+            overflow: visible;
+            padding: 20px;
+            color: white;
+        }
+
+        /* شريط التنقل */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: white;
+            letter-spacing: 1px;
+        }
+        .logo span {
+            color: #3b82f6;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: #ddd;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: #3b82f6;
+        }
+
+        /* الحاوية الرئيسية للصفحة المقصودة */
+        #landing-page {
+            display: block;
+        }
+
+        /* قسم البطل (hero) */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .hero-text {
+            flex: 1 1 300px;
+        }
+        .hero-text h1 {
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 20px;
+            color: white;
+        }
+        .hero-text p {
+            font-size: 18px;
+            color: #b0b9d0;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+
+        /* بطاقة تسجيل الدخول */
+        .login-card {
+            flex: 1 1 350px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 32px;
+            padding: 35px 30px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+
+        .login-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .login-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+        }
+        .signup-link {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        .signup-link:hover {
+            text-decoration: underline;
+        }
+
+        /* حقول الإدخال */
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ddd;
+            font-weight: 500;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            font-size: 16px;
+            color: white;
+            transition: 0.2s;
+        }
+        .input-group input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: rgba(255,255,255,0.12);
+        }
+        .input-group input::placeholder {
+            color: #8a94a8;
+        }
+
+        /* خيارات كلمة السر */
+        .password-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0 25px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .password-options a {
+            color: #3b82f6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .password-options a:hover {
+            text-decoration: underline;
+        }
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #ccc;
+            font-size: 14px;
+        }
+        .remember input {
+            width: 16px;
+            height: 16px;
+            accent-color: #3b82f6;
+        }
+
+        /* زر تسجيل الدخول */
+        .login-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 60px;
+            font-size: 20px;
+            font-weight: 700;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.15s;
+            box-shadow: 0 8px 20px rgba(59,130,246,0.4);
+            margin-bottom: 20px;
+        }
+        .login-btn:active {
+            transform: scale(0.97);
+            background: #2563eb;
+        }
+
+        /* متابعة مع Google */
+        .google-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 14px;
+            border-radius: 60px;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.15s;
+        }
+        .google-btn:active {
+            background: rgba(255,255,255,0.1);
+        }
+        .google-btn img {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* القسم السفلي للخدمات (يظهر بعد تسجيل الدخول) */
+        #main-screen {
+            display: none;
+            flex-direction: column;
+            gap: 18px;
+            margin-top: 30px;
+        }
+
+        /* الهيدر بعد تسجيل الدخول */
+        .header-glass {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 16px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.1);
+            font-weight: 600;
+            font-size: 16px;
+            color: white;
+        }
+        #user-name {
+            color: #3b82f6;
+            font-weight: 800;
+            background: rgba(59,130,246,0.2);
+            padding: 4px 14px;
+            border-radius: 40px;
+        }
+        #balance {
+            color: #00d181;
+            background: rgba(0,209,129,0.15);
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: 700;
+        }
+
+        /* باقي الأنماط القديمة مع تحديث الألوان */
+        .recharge-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 42px;
+            padding: 18px 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .recharge-btn {
+            background: #ffcd00;
+            color: #0b1a33;
+            border: none;
+            padding: 18px;
+            border-radius: 60px;
+            font-size: 20px;
+            font-weight: 800;
+            width: 100%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 6px 0 #d9a800, 0 8px 20px rgba(255,205,0,0.3);
+        }
+        .recharge-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 2px 0 #d9a800, 0 8px 18px rgba(255,205,0,0.3);
+        }
+        #recharge-details {
+            margin-top: 22px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 34px;
+            padding: 22px 18px;
+            border: 2px dashed #3b82f6;
+            color: white;
+        }
+        #recharge-details p {
+            font-size: 18px;
+            margin-bottom: 16px;
+            background: rgba(255,255,255,0.05);
+            padding: 14px 16px;
+            border-radius: 40px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        #recharge-details p:first-child {
+            color: #ff6b6b;
+            text-align: center;
+            background: rgba(255,107,107,0.1);
+        }
+        #recharge-details input[type="file"] {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 40px;
+            margin: 12px 0 14px;
+            color: white;
+        }
+        #recharge-details button {
+            background: #31a24c;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 40px;
+            font-size: 19px;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #1e7b34;
+        }
+        #recharge-details button:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #1e7b34;
+        }
+        #recharge-message {
+            text-align: center;
+            font-weight: 600;
+            margin-top: 12px;
+            min-height: 24px;
+            color: #3b82f6;
+        }
+
+        /* قسم الخدمات الرئيسي */
+        .services-master {
+            background: rgba(255,255,255,0.05);
+            border-radius: 42px;
+            padding: 18px 12px 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .category-title {
+            font-size: 24px;
+            font-weight: 800;
+            margin: 12px 0 8px 8px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            padding: 8px 12px;
+            border-radius: 40px;
+            background: rgba(59,130,246,0.1);
+        }
+        .category-title:hover {
+            background: rgba(59,130,246,0.2);
+            transform: translateX(-5px);
+        }
+        .category-title span {
+            font-size: 28px;
+        }
+
+        /* شبكة الخدمات - تم تعديلها لتصبح أكثر مرونة */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+            transition: 0.2s;
+        }
+
+        /* البطاقة البسيطة (الافتراضية) */
+        .service-item {
+            background: rgba(255,255,255,0.08);
+            border-radius: 28px;
+            padding: 16px 8px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+            transition: all 0.2s;
+            cursor: pointer;
+            word-break: break-word;
+            line-height: 1.5;
+        }
+        .service-item:hover {
+            background: rgba(59,130,246,0.2);
+            border-color: #3b82f6;
+            transform: translateY(-4px) scale(1.02);
+        }
+        .service-item:active {
+            transform: scale(0.96);
+        }
+
+        /* البطاقة التفصيلية الجديدة */
+        .service-item.detailed {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            text-align: right;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: normal;
+            line-height: 1.5;
+            cursor: default; /* لا تجعلها قابلة للنقر كالخدمة العادية */
+        }
+        .service-item.detailed:hover {
+            transform: none;
+            background: rgba(255,255,255,0.12);
+        }
+        .service-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .service-title {
+            font-size: 16px;
+        }
+        .service-badge {
+            background: #3b82f6;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        .service-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 8px;
+        }
+        .tag {
+            background: rgba(59,130,246,0.3);
+            padding: 4px 10px;
+            border-radius: 30px;
+            font-size: 12px;
+        }
+        .service-speed {
+            background: rgba(255,255,255,0.1);
+            padding: 5px 10px;
+            border-radius: 30px;
+            margin-bottom: 10px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .service-details {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed rgba(255,255,255,0.2);
+            padding-bottom: 3px;
+        }
+
+        .footer-note {
+            text-align: center;
+            color: #aaa;
+            font-size: 14px;
+            margin-top: 18px;
+            padding: 12px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 60px;
+        }
+        .toast-message {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #d32f2fe0;
+            backdrop-filter: blur(12px);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 18px;
+            box-shadow: 0 20px 35px #d32f2f80;
+            z-index: 999;
+            opacity: 0;
+            transition: opacity 0.25s;
+            pointer-events: none;
+            white-space: nowrap;
+            border: 1px solid #ffffff50;
+        }
+        .toast-message.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- الصفحة المقصودة (Landing Page) -->
+        <div id="landing-page">
+            <!-- شريط التنقل -->
+            <nav class="navbar">
+                <div class="logo">smm<span>_miso</span></div>
+                <div class="nav-links">
+                    <a href="#" onclick="showLoginForm(); return false;">تسجيل الدخول</a>
+                    <a href="#" onclick="alert('قيد التطوير'); return false;">إنشاء حساب</a>
+                    <a href="#" onclick="alert('API قيد الإعداد'); return false;">Api</a>
+                    <a href="#" onclick="toggleServicesSection(); return false;">جميع الخدمات</a>
+                </div>
+            </nav>
+
+            <!-- قسم البطل + نموذج الدخول -->
+            <div class="hero">
+                <div class="hero-text">
+                    <h1>جميع خدمات التواصل الاجتماعي في مكان واحد.</h1>
+                    <p>تقدم smm_miso حلولاً موثوقة وسريعة لبيع خدمات التواصل الاجتماعي على جميع المنصات الكبرى، لمساعدة العلامات التجارية والمؤثرين على زيادة التفاعل، وعدد المتابعين، وتحسين الظهور.</p>
+                </div>
+                <div class="login-card">
+                    <div class="login-header">
+                        <h2>تسجيل الدخول</h2>
+                        <a href="#" class="signup-link" onclick="alert('قيد التطوير'); return false;">ليس لديك حساب؟ سجل الآن</a>
+                    </div>
+
+                    <!-- نموذج تسجيل الدخول -->
+                    <div class="input-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="email-input" placeholder="أدخل بريدك الإلكتروني">
+                    </div>
+                    <div class="input-group">
+                        <label>كلمة السر</label>
+                        <input type="password" id="password-input" placeholder="أدخل كلمة السر">
+                    </div>
+
+                    <!-- خيارات كلمة السر -->
+                    <div class="password-options">
+                        <div class="remember">
+                            <input type="checkbox" id="remember"> <label for="remember">تذكرني</label>
+                        </div>
+                        <div>
+                            <a href="#" onclick="alert('رابط إعادة التعيين'); return false;">إعادة تعيين</a>
+                            <span style="color:#666; margin:0 5px;">|</span>
+                            <a href="#" onclick="alert('سيتم إرسال تذكير'); return false;">تذكير</a>
+                        </div>
+                    </div>
+
+                    <!-- زر تسجيل الدخول الرئيسي -->
+                    <button class="login-btn" onclick="handleLogin()">تسجيل الدخول</button>
+
+                    <!-- Continue with Google -->
+                    <button class="google-btn" onclick="handleGoogleLogin()">
+                        <span style="font-size:20px;">G</span> Continue with Google
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- الشاشة الرئيسية (بعد تسجيل الدخول) -->
+        <div id="main-screen">
+            <div class="header-glass">
+                <span>أهلاً, <span id="user-name"></span></span>
+                <span id="balance">0</span>
+            </div>
+
+            <!-- خانة شحن الرصيد -->
+            <div class="recharge-card">
+                <button class="recharge-btn" onclick="toggleRecharge()">
+                    <span>🔋</span> شحن المحفظة
+                </button>
+                <div id="recharge-details" style="display: none;">
+                    <p>⚠️ الحد الأدنى للشحن الأولى: 2000 جنيه</p>
+                    <p>📞 رقم فودافون كاش: 01050914142</p>
+                    <input type="file" id="proof-upload" accept="image/*" capture="environment">
+                    <button onclick="submitRecharge()">إرسال إثبات التحويل</button>
+                    <p id="recharge-message"></p>
+                </div>
+            </div>
+
+            <!-- قسم الخدمات الرئيسي -->
+            <div class="services-master">
+                <!-- متابعات فيسبوك -->
+                <div class="category-title" onclick="toggleCategory('fb-grid')">
+                    <span>📘</span> متابعات فيسبوك
+                </div>
+                <div id="fb-grid" class="service-grid">
+                    <!-- البطاقات التفصيلية الجديدة (مثل الصورة) -->
+                    <div class="service-item detailed">
+                        <div class="service-header">
+                            <span class="service-title">متابعين فيسبوك ( ملف شخصي + بيدج )</span>
+                            <span class="service-badge">%100</span>
+                        </div>
+                        <div class="service-tags">
+                            <span class="tag">مصريين</span>
+                            <span class="tag">يوم ضمان</span>
+                            <span class="tag">الاكتمال 24 ساعة</span>
+                            <span class="tag">السريعة الخدمة</span>
+                        </div>
+                        <div class="service-speed">40 ألف في اليوم</div>
+                        <div class="service-details">
+                            <div class="detail-row"><span>السعر لكل 1000</span><span>1000 / 1000</span></div>
+                            <div class="detail-row"><span>اقل كمية</span><span>1000</span></div>
+                            <div class="detail-row"><span>اقصى كمية</span><span>60000</span></div>
+                            <div class="detail-row"><span>متوسط الوقت</span><span>Not enough data</span></div>
+                            <div class="detail-row"><span>تخفيض</span><span></span></div>
+                            <div class="detail-row"><span>معرّف الخدمة</span><span>3543</span></div>
+                        </div>
+                    </div>
+
+                    <div class="service-item detailed">
+                        <div class="service-header">
+                            <span class="service-title">اسم إعجابات+ متابعين صفحة فيسبوك [ ] %100 حسابات</span>
+                        </div>
+                        <div class="service-tags">
+                            <span class="tag">وصفات مصريه</span>
+                            <span class="tag">30 يوم ضمان</span>
+                        </div>
+                        <div class="service-details">
+                            <div class="detail-row"><span>السعر لكل 1000</span><span>1000 / 1000</span></div>
+                            <div class="detail-row"><span>اقل كمية</span><span>500</span></div>
+                            <div class="detail-row"><span>اقصى كمية</span><span>دعم smmmiso.com</span></div>
+                            <div class="detail-row"><span>متوسط الوقت</span><span>enough data</span></div>
+                        </div>
+                    </div>
+
+                    <!-- البطاقات البسيطة القديمة (تبقى كما هي) -->
+                    <div class="service-item" onclick="showNoBalance()">2493 - متابعين فيسبوك بضمان   ❤️</div>
+                    <div class="service-item" onclick="showNoBalance()">2493 - ريتاكت مصريه = 30 ضمان 30</div>
+                    <div class="service-item" onclick="showNoBalance()">2494 - رياكت فيس بوك ❤️</div>
+                    <div class="service-item" onclick="showNoBalance()">2494 - رياكت فيس بوك ❤️</div>
+                    <div class="service-item" onclick="showNoBalance()">2492 - رياكت فيس بوك ❤️</div>
+                    <div class="service-item" onclick="showNoBalance()">2496 - رياكت فيس بوك ليبيا ❤️</div>
+                    <div class="service-item" onclick="showNoBalance()">2497 - رياكت فيس بوك أجبته ❤️</div>
+                    <div class="service-item" onclick="showNoBalance()">2497 - رياكت فيس بوك أجبته 💗</div>
+                </div>
+
+                <!-- متابعات تيك توك -->
+                <div class="category-title" onclick="toggleCategory('tt-grid')">
+                    <span>🎵</span> متابعات تيك توك
+                </div>
+                <div id="tt-grid" class="service-grid">
+                    <div class="service-item" onclick="showNoBalance()">🔥 لايكات تيك توك بدون نقص 2ج</div>
+                    <div class="service-item" onclick="showNoBalance()">3562 - البركات تيك توك {بدون نقص} 2.62 EGP</div>
+                    <div class="service-item" onclick="showNoBalance()">3556 - البركات تيك توك {بدون نقص} 2.62 EGP</div>
+                    <div class="service-item" onclick="showNoBalance()">3563 - البركات تيك توك {بدون نقص} 2.72 EGP</div>
+                    <div class="service-item" onclick="showNoBalance()">3564 - البركات تيك توك {بدون نقص} 2.82 EGP</div>
+                    <div class="service-item" onclick="showNoBalance()">3565 - تيك توك متابعين نشطين 1000</div>
+                </div>
+
+                <!-- متابعات انستجرام -->
+                <div class="category-title" onclick="toggleCategory('ig-grid')">
+                    <span>📸</span> متابعات انستجرام
+                </div>
+                <div id="ig-grid" class="service-grid">
+                    <div class="service-item" onclick="showNoBalance()">4472 - متابعين انستا 500</div>
+                    <div class="service-item" onclick="showNoBalance()">4473 - متابعين انستا 1000</div>
+                    <div class="service-item" onclick="showNoBalance()">4475 - لايكات انستجرام 500</div>
+                    <div class="service-item" onclick="showNoBalance()">4478 - تعليقات انستا 50</div>
+                    <div class="service-item" onclick="showNoBalance()">4480 - مشاهدة ريلز 1000</div>
+                    <div class="service-item" onclick="showNoBalance()">4490 - انستجرام مصري 200</div>
+                </div>
+            </div>
+
+            <div class="footer-note">ملوك المجال • ضمان الجودة • سرعة فائقة</div>
+        </div>
+    </div>
+
+    <!-- عنصر toast لعرض "لا يوجد رصيد كافي" -->
+    <div id="no-balance-toast" class="toast-message">❗ لا يوجد رصيد كافي</div>
+
+    <script>
+        // عناصر التحكم
+        const landingPage = document.getElementById('landing-page');
+        const mainScreen = document.getElementById('main-screen');
+        const userNameSpan = document.getElementById('user-name');
+        const balanceSpan = document.getElementById('balance');
+        const rechargeDetails = document.getElementById('recharge-details');
+        const rechargeMessage = document.getElementById('recharge-message');
+        const toast = document.getElementById('no-balance-toast');
+
+        // متغيرات الحالة
+        let rechargeVisible = false;
+
+        // وظيفة تسجيل الدخول الجديدة (من النموذج)
+        function handleLogin() {
+            const email = document.getElementById('email-input').value.trim();
+            const password = document.getElementById('password-input').value.trim();
+
+            if (!email || !password) {
+                alert('الرجاء إدخال البريد الإلكتروني وكلمة السر');
+                return;
+            }
+
+            // تسجيل دخول وهمي: نأخذ جزء من البريد كاسم
+            let name = email.split('@')[0];
+            if (name.length > 10) name = name.substring(0, 10);
+            userNameSpan.textContent = name || 'مستخدم';
+
+            // إخفاء الصفحة المقصودة وإظهار الرئيسية
+            landingPage.style.display = 'none';
+            mainScreen.style.display = 'flex';
+        }
+
+        // محاكاة تسجيل الدخول عبر Google
+        function handleGoogleLogin() {
+            userNameSpan.textContent = 'مستخدم_google';
+            landingPage.style.display = 'none';
+            mainScreen.style.display = 'flex';
+        }
+
+        // إظهار نموذج تسجيل الدخول (عند الضغط على الرابط في الشريط)
+        function showLoginForm() {
+            landingPage.style.display = 'block';
+            mainScreen.style.display = 'none';
+            document.querySelector('.login-card').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // إظهار/إخفاء جميع الخدمات (عند الضغط على "جميع الخدمات" في الشريط)
+        function toggleServicesSection() {
+            if (landingPage.style.display !== 'none') {
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            } else {
+                document.querySelector('.services-master').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // وظائف الشحن
+        function toggleRecharge() {
+            if (rechargeVisible) {
+                rechargeDetails.style.display = 'none';
+                rechargeVisible = false;
+            } else {
+                rechargeDetails.style.display = 'block';
+                rechargeVisible = true;
+                rechargeMessage.textContent = '';
+                document.getElementById('proof-upload').value = '';
+            }
+        }
+
+        function submitRecharge() {
+            const fileInput = document.getElementById('proof-upload');
+            const file = fileInput.files[0];
+
+            if (!file) {
+                rechargeMessage.textContent = '❌ اختر صورة الإثبات';
+                rechargeMessage.style.color = '#d32f2f';
+                return;
+            }
+
+            rechargeMessage.textContent = '✅ تم الرفع، ستصلك رسالة بعد المراجعة';
+            rechargeMessage.style.color = '#00a884';
+            fileInput.value = '';
+        }
+
+        function showNoBalance() {
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 1800);
+        }
+
+        function toggleCategory(gridId) {
+            const grid = document.getElementById(gridId);
+            if (grid.style.display === 'none' || getComputedStyle(grid).display === 'none') {
+                grid.style.display = 'grid';
+            } else {
+                grid.style.display = 'none';
+            }
+        }
+
+        // إخفاء لوحة المفاتيح عند النقر خارج الحقل
+        window.addEventListener('touchstart', function(e) {
+            if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'BUTTON') {
+                document.activeElement?.blur();
+            }
+        });
+    </script>
+</body>
+</html>
